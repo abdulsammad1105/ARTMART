@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300"><defs>
+<pattern id="stripe" width="20" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)"><rect width="20" height="10" fill="#fff7df"/><rect width="8" height="10" fill="#f5abba"/></pattern>
+<path id="leaf" d="M0 0Q-55 -38 -30 -106Q14 -69 0 0" fill="#58734a"/>
+<g id="daisy"><g fill="#fff9e7">
+<ellipse cy="-25" rx="11" ry="22" transform="rotate(0)"/>
+<ellipse cy="-25" rx="11" ry="22" transform="rotate(36)"/>
+<ellipse cy="-25" rx="11" ry="22" transform="rotate(72)"/>
+<ellipse cy="-25" rx="11" ry="22" transform="rotate(108)"/>
+<ellipse cy="-25" rx="11" ry="22" transform="rotate(144)"/>
+<ellipse cy="-25" rx="11" ry="22" transform="rotate(180)"/>
+<ellipse cy="-25" rx="11" ry="22" transform="rotate(216)"/>
+<ellipse cy="-25" rx="11" ry="22" transform="rotate(252)"/>
+<ellipse cy="-25" rx="11" ry="22" transform="rotate(288)"/>
+<ellipse cy="-25" rx="11" ry="22" transform="rotate(324)"/>
+</g><circle r="16" fill="#f8ae2b"/><circle r="10" fill="none" stroke="#c77822" stroke-width="3" stroke-dasharray="2 4"/></g>
+<g id="tulip"><path fill="currentColor" d="M0 20Q-48 14 -36 -58L-13 -39L1 -68L18 -39L38 -59Q46 12 0 20"/><path fill="#790e27" opacity=".19" d="M-36 -58Q-8 -40 0 20Q-43 11 -36 -58M38 -59Q13 -40 0 20Q44 8 38 -59"/></g>
+<path id="star" d="M0 -23Q3 -3 17 0Q3 3 0 23Q-3 3 -17 0Q-3 -3 0 -23" fill="currentColor"/>
+<g id="flowers">
+<path fill="#fdf0d6" d="M259 447L65 190L230 95L425 173L288 450Z"/>
+<path stroke="#58734a" stroke-width="7" fill="none" d="M264 383Q254 164 175 104M263 372Q301 188 314 72M262 378Q330 244 418 174M260 380L107 173M263 380L275 181M260 380L365 199"/>
+<use href="#leaf" transform="translate(206 200) rotate(-32)"/><use href="#leaf" transform="translate(269 165) rotate(2)"/><use href="#leaf" transform="translate(332 218) rotate(52)"/><use href="#leaf" transform="translate(379 237) rotate(84)"/><use href="#leaf" transform="translate(161 254) rotate(-58)"/>
+<use href="#tulip" transform="translate(179 114) rotate(-27)" color="#c82640"/><use href="#tulip" transform="translate(311 91) rotate(13)" color="#ec6879"/><use href="#daisy" transform="translate(108 163) rotate(12)"/><use href="#tulip" transform="translate(409 172) rotate(38)" color="#c12640"/><use href="#daisy" transform="translate(255 145) scale(1.17)"/><use href="#daisy" transform="translate(346 183)"/><use href="#tulip" transform="translate(207 228) rotate(-22)" color="#f17d8b"/><use href="#tulip" transform="translate(290 231) rotate(9)" color="#b52038"/>
+<path fill="url(#stripe)" d="M70 204L270 257L296 450L220 433Z"/><path fill="#d18d77" opacity=".32" d="M120 219L266 354L221 240Z"/><path fill="url(#stripe)" stroke="#edbeac" d="M448 214L190 291L246 461L301 435Z"/>
+<path stroke="#aa1e37" stroke-width="13" fill="none" d="M262 358Q128 368 166 323Q191 299 262 358Q347 265 366 322Q377 357 262 358M262 358Q235 420 164 420M262 358Q312 383 353 453"/><circle cx="262" cy="358" r="15" fill="#c52d42"/>
+</g></defs><defs><pattern id="yarn" patternUnits="userSpaceOnUse" width="9" height="7"><rect width="9" height="7" fill="#bb7552"/><path d="M0 0L4 5L9 0" stroke="#d9996d" stroke-width="2" fill="none"/></pattern></defs><g fill="url(#yarn)" stroke="#a86441" stroke-width="2"><circle cx="119" cy="74" r="33"/><circle cx="241" cy="74" r="33"/><ellipse cx="180" cy="201" rx="60" ry="65"/><circle cx="112" cy="190" r="29"/><circle cx="248" cy="190" r="29"/><circle cx="131" cy="241" r="32"/><circle cx="229" cy="241" r="32"/><ellipse cx="180" cy="110" rx="79" ry="67"/></g><ellipse cx="180" cy="132" rx="32" ry="25" fill="#f8dabe"/><g fill="#392220"><circle cx="147" cy="105" r="7"/><circle cx="213" cy="105" r="7"/><ellipse cx="180" cy="123" rx="11" ry="7"/></g><path d="M180 124V137Q170 146 164 137M180 137Q190 146 196 137" stroke="#392220" fill="none" stroke-width="3"/><path d="M180 177L141 161V199L218 161V199Z" fill="#ae253e"/></svg>

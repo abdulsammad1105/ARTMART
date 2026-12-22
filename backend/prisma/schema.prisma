@@ -1,0 +1,218 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String       @id @default(uuid())
+  email     String       @unique
+  name      String
+  phone     String
+  hash      String
+  admin     Boolean      @default(false)
+  verified  Boolean      @default(false)
+  suspended Boolean      @default(false)
+  addresses Json         @default("[]")
+  wishlist  String[]     @default([])
+  cart      Json         @default("[]")
+  sessions  Session[]
+  orders    Order[]
+  requests  Commission[]
+  created   DateTime     @default(now())
+}
+
+model Session {
+  id      String   @id
+  userId  String?
+  user    User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guest   String
+  expires DateTime
+
+  @@index([expires])
+}
+
+model Category {
+  id       String    @id @default(uuid())
+  name     String    @unique
+  parent   String?
+  cover    String?
+  rank     Int       @default(0)
+  active   Boolean   @default(true)
+  products Product[]
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  sku         String   @unique @default(uuid())
+  name        String
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id])
+  kind        String
+  short       String
+  description String
+  price       Int
+  sale        Int?
+  stock       Int
+  details     Json
+  images      String[]
+  published   Boolean  @default(false)
+  featured    Boolean  @default(false)
+  archived    Boolean  @default(false)
+  lines       Line[]
+  created     DateTime @default(now())
+
+  @@index([categoryId, published])
+}
+
+model Commission {
+  id      String   @id @default(uuid())
+  owner   String
+  userId  String?
+  user    User?    @relation(fields: [userId], references: [id])
+  email   String
+  details Json
+  status  String   @default("Pending review")
+  quotes  Quote[]
+  created DateTime @default(now())
+
+  @@index([owner])
+}
+
+model Quote {
+  id        String     @id @default(uuid())
+  requestId String
+  request   Commission @relation(fields: [requestId], references: [id])
+  specs     String
+  days      Int
+  price     Int
+  expires   DateTime
+  status    String     @default("Sent")
+  holds     Hold[]
+  created   DateTime   @default(now())
+}
+
+model Hold {
+  id       String   @id @default(uuid())
+  owner    String
+  quoteId  String?
+  quote    Quote?   @relation(fields: [quoteId], references: [id])
+  status   String   @default("Held")
+  expires  DateTime
+  delivery Json
+  subtotal Int
+  fee      Int
+  discount Int
+  total    Int
+  coupon   String?
+  lines    Line[]
+  order    Order?
+  files    Upload[]
+  created  DateTime @default(now())
+
+  @@index([status, expires])
+}
+
+model Line {
+  id        String   @id @default(uuid())
+  holdId    String
+  hold      Hold     @relation(fields: [holdId], references: [id])
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id])
+  name      String
+  price     Int
+  qty       Int
+  variant   String
+
+  @@index([productId])
+}
+
+model Upload {
+  id       String    @id @default(uuid())
+  owner    String
+  purpose  String
+  holdId   String?
+  hold     Hold?     @relation(fields: [holdId], references: [id])
+  key      String    @unique
+  digest   String
+  valid    Boolean   @default(true)
+  payments Payment[]
+  created  DateTime  @default(now())
+}
+
+model Order {
+  id            String    @id @default(uuid())
+  number        Int       @unique @default(autoincrement())
+  holdId        String    @unique
+  hold          Hold      @relation(fields: [holdId], references: [id])
+  userId        String?
+  user          User?     @relation(fields: [userId], references: [id])
+  email         String
+  status        String    @default("Payment under review")
+  courier       String?
+  tracking      String?
+  deleted       DateTime?
+  reason        String?
+  deletedBy     String?
+  restoredStock Boolean   @default(false)
+  payments      Payment[]
+  refunds       Refund[]
+  created       DateTime  @default(now())
+
+  @@index([userId, created])
+}
+
+model Payment {
+  id         String    @id @default(uuid())
+  orderId    String
+  order      Order     @relation(fields: [orderId], references: [id])
+  fileId     String    @unique
+  file       Upload    @relation(fields: [fileId], references: [id])
+  method     String
+  reference  String
+  credit     String?   @unique
+  status     String    @default("Pending verification")
+  reviewedBy String?
+  reviewed   DateTime?
+  created    DateTime  @default(now())
+
+  @@index([reference])
+}
+
+model Refund {
+  id        String   @id @default(uuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id])
+  amount    Int
+  reference String   @unique
+  reason    String
+  created   DateTime @default(now())
+}
+
+model Setting {
+  key   String @id
+  value Json
+}
+
+model Entry {
+  id      String   @id @default(uuid())
+  kind    String
+  subject String
+  actor   String
+  data    Json
+  created DateTime @default(now())
+
+  @@index([kind, subject, created])
+}
+
+model Mail {
+  id      String   @id @default(uuid())
+  email   String
+  body    String
+  sent    Boolean  @default(false)
+  tries   Int      @default(0)
+  created DateTime @default(now())
+}
